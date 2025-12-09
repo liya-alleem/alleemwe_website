@@ -52,7 +52,7 @@
                                     <li><a class="menu-item" href="index.html">Home</a>
                                         
                                     </li>
-                                    <li><a class="menu-item" href="services.html">About</a>
+                                    <li><a class="menu-item" href="services.html">About Us</a>
                                         
                                     </li>
                                     <li><a class="menu-item" href="projects.html">Agenda </a>
@@ -128,9 +128,9 @@
                              <div class="stats-bar">
 
     <div class="stat-item">
-        <i class="fa-solid fa-hourglass-half"></i>
-        <span id="daysToGo">0 Days to Go</span>
-    </div>
+    <i class="fa-solid fa-hourglass-half"></i>
+    <span><span id="daysCount">0</span> Days to Go</span>
+</div>
 
     <div class="divider">|</div>
 
@@ -969,6 +969,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
     /* ---------------------------
        2. Counter Animation
     ---------------------------- */
@@ -997,6 +998,57 @@ document.addEventListener("DOMContentLoaded", function () {
     animateCounter("speakers", 100);
     animateCounter("delegates", 1500);
     animateCounter("countries", 25);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ---------------------------
+       1. Get Remaining Days
+    ---------------------------- */
+    function getDaysRemaining() {
+        const eventDate = new Date("2026-11-06T00:00:00"); // ← YOUR event date
+        const today = new Date();
+        const diffMs = eventDate - today;
+
+        // Convert ms → full days
+        return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+    }
+
+
+    /* ---------------------------
+       2. Animate Counter (0 → target)
+    ---------------------------- */
+    function animateCounter(id, target, duration = 2000) {
+        const element = document.getElementById(id);
+        if (!element) return;
+
+        let start = 0;
+        const increment = target / (duration / 16);
+
+        const timer = setInterval(() => {
+            start += increment;
+            if (start >= target) {
+                start = target;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(start);
+        }, 16);
+    }
+
+
+    /* ---------------------------
+       3. Run "Days to Go" Animation
+    ---------------------------- */
+    const daysRemaining = getDaysRemaining();  // e.g. 332 today
+    animateCounter("daysCount", daysRemaining);
+
+    // Optional: update automatically every 24 hours
+    setInterval(() => {
+        const newDays = getDaysRemaining();
+        document.getElementById("daysCount").textContent = newDays;
+    }, 1000 * 60 * 60 * 24);
+
 });
 </script>
 
